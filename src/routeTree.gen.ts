@@ -13,7 +13,15 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
+import { Route as DashboardUsuariosRouteImport } from './routes/dashboard.usuarios'
+import { Route as DashboardSolicitudesRouteImport } from './routes/dashboard.solicitudes'
+import { Route as DashboardReportesRouteImport } from './routes/dashboard.reportes'
+import { Route as DashboardProduccionRouteImport } from './routes/dashboard.produccion'
 import { Route as DashboardInventarioRouteImport } from './routes/dashboard.inventario'
+import { Route as DashboardConfiguracionRouteImport } from './routes/dashboard.configuracion'
+import { Route as DashboardBodegasRouteImport } from './routes/dashboard.bodegas'
+import { Route as DashboardAuditoriaRouteImport } from './routes/dashboard.auditoria'
+import { Route as DashboardAlertasRouteImport } from './routes/dashboard.alertas'
 
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
@@ -35,9 +43,49 @@ const DashboardIndexRoute = DashboardIndexRouteImport.update({
   path: '/',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardUsuariosRoute = DashboardUsuariosRouteImport.update({
+  id: '/usuarios',
+  path: '/usuarios',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardSolicitudesRoute = DashboardSolicitudesRouteImport.update({
+  id: '/solicitudes',
+  path: '/solicitudes',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardReportesRoute = DashboardReportesRouteImport.update({
+  id: '/reportes',
+  path: '/reportes',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardProduccionRoute = DashboardProduccionRouteImport.update({
+  id: '/produccion',
+  path: '/produccion',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DashboardInventarioRoute = DashboardInventarioRouteImport.update({
   id: '/inventario',
   path: '/inventario',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardConfiguracionRoute = DashboardConfiguracionRouteImport.update({
+  id: '/configuracion',
+  path: '/configuracion',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardBodegasRoute = DashboardBodegasRouteImport.update({
+  id: '/bodegas',
+  path: '/bodegas',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardAuditoriaRoute = DashboardAuditoriaRouteImport.update({
+  id: '/auditoria',
+  path: '/auditoria',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardAlertasRoute = DashboardAlertasRouteImport.update({
+  id: '/alertas',
+  path: '/alertas',
   getParentRoute: () => DashboardRoute,
 } as any)
 
@@ -45,13 +93,29 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRouteWithChildren
   '/login': typeof LoginRoute
+  '/dashboard/alertas': typeof DashboardAlertasRoute
+  '/dashboard/auditoria': typeof DashboardAuditoriaRoute
+  '/dashboard/bodegas': typeof DashboardBodegasRoute
+  '/dashboard/configuracion': typeof DashboardConfiguracionRoute
   '/dashboard/inventario': typeof DashboardInventarioRoute
+  '/dashboard/produccion': typeof DashboardProduccionRoute
+  '/dashboard/reportes': typeof DashboardReportesRoute
+  '/dashboard/solicitudes': typeof DashboardSolicitudesRoute
+  '/dashboard/usuarios': typeof DashboardUsuariosRoute
   '/dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/dashboard/alertas': typeof DashboardAlertasRoute
+  '/dashboard/auditoria': typeof DashboardAuditoriaRoute
+  '/dashboard/bodegas': typeof DashboardBodegasRoute
+  '/dashboard/configuracion': typeof DashboardConfiguracionRoute
   '/dashboard/inventario': typeof DashboardInventarioRoute
+  '/dashboard/produccion': typeof DashboardProduccionRoute
+  '/dashboard/reportes': typeof DashboardReportesRoute
+  '/dashboard/solicitudes': typeof DashboardSolicitudesRoute
+  '/dashboard/usuarios': typeof DashboardUsuariosRoute
   '/dashboard': typeof DashboardIndexRoute
 }
 export interface FileRoutesById {
@@ -59,7 +123,15 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRouteWithChildren
   '/login': typeof LoginRoute
+  '/dashboard/alertas': typeof DashboardAlertasRoute
+  '/dashboard/auditoria': typeof DashboardAuditoriaRoute
+  '/dashboard/bodegas': typeof DashboardBodegasRoute
+  '/dashboard/configuracion': typeof DashboardConfiguracionRoute
   '/dashboard/inventario': typeof DashboardInventarioRoute
+  '/dashboard/produccion': typeof DashboardProduccionRoute
+  '/dashboard/reportes': typeof DashboardReportesRoute
+  '/dashboard/solicitudes': typeof DashboardSolicitudesRoute
+  '/dashboard/usuarios': typeof DashboardUsuariosRoute
   '/dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRouteTypes {
@@ -68,16 +140,44 @@ export interface FileRouteTypes {
     | '/'
     | '/dashboard'
     | '/login'
+    | '/dashboard/alertas'
+    | '/dashboard/auditoria'
+    | '/dashboard/bodegas'
+    | '/dashboard/configuracion'
     | '/dashboard/inventario'
+    | '/dashboard/produccion'
+    | '/dashboard/reportes'
+    | '/dashboard/solicitudes'
+    | '/dashboard/usuarios'
     | '/dashboard/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/dashboard/inventario' | '/dashboard'
+  to:
+    | '/'
+    | '/login'
+    | '/dashboard/alertas'
+    | '/dashboard/auditoria'
+    | '/dashboard/bodegas'
+    | '/dashboard/configuracion'
+    | '/dashboard/inventario'
+    | '/dashboard/produccion'
+    | '/dashboard/reportes'
+    | '/dashboard/solicitudes'
+    | '/dashboard/usuarios'
+    | '/dashboard'
   id:
     | '__root__'
     | '/'
     | '/dashboard'
     | '/login'
+    | '/dashboard/alertas'
+    | '/dashboard/auditoria'
+    | '/dashboard/bodegas'
+    | '/dashboard/configuracion'
     | '/dashboard/inventario'
+    | '/dashboard/produccion'
+    | '/dashboard/reportes'
+    | '/dashboard/solicitudes'
+    | '/dashboard/usuarios'
     | '/dashboard/'
   fileRoutesById: FileRoutesById
 }
@@ -117,6 +217,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardIndexRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/usuarios': {
+      id: '/dashboard/usuarios'
+      path: '/usuarios'
+      fullPath: '/dashboard/usuarios'
+      preLoaderRoute: typeof DashboardUsuariosRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/solicitudes': {
+      id: '/dashboard/solicitudes'
+      path: '/solicitudes'
+      fullPath: '/dashboard/solicitudes'
+      preLoaderRoute: typeof DashboardSolicitudesRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/reportes': {
+      id: '/dashboard/reportes'
+      path: '/reportes'
+      fullPath: '/dashboard/reportes'
+      preLoaderRoute: typeof DashboardReportesRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/produccion': {
+      id: '/dashboard/produccion'
+      path: '/produccion'
+      fullPath: '/dashboard/produccion'
+      preLoaderRoute: typeof DashboardProduccionRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/dashboard/inventario': {
       id: '/dashboard/inventario'
       path: '/inventario'
@@ -124,16 +252,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardInventarioRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/configuracion': {
+      id: '/dashboard/configuracion'
+      path: '/configuracion'
+      fullPath: '/dashboard/configuracion'
+      preLoaderRoute: typeof DashboardConfiguracionRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/bodegas': {
+      id: '/dashboard/bodegas'
+      path: '/bodegas'
+      fullPath: '/dashboard/bodegas'
+      preLoaderRoute: typeof DashboardBodegasRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/auditoria': {
+      id: '/dashboard/auditoria'
+      path: '/auditoria'
+      fullPath: '/dashboard/auditoria'
+      preLoaderRoute: typeof DashboardAuditoriaRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/alertas': {
+      id: '/dashboard/alertas'
+      path: '/alertas'
+      fullPath: '/dashboard/alertas'
+      preLoaderRoute: typeof DashboardAlertasRouteImport
+      parentRoute: typeof DashboardRoute
+    }
   }
 }
 
 interface DashboardRouteChildren {
+  DashboardAlertasRoute: typeof DashboardAlertasRoute
+  DashboardAuditoriaRoute: typeof DashboardAuditoriaRoute
+  DashboardBodegasRoute: typeof DashboardBodegasRoute
+  DashboardConfiguracionRoute: typeof DashboardConfiguracionRoute
   DashboardInventarioRoute: typeof DashboardInventarioRoute
+  DashboardProduccionRoute: typeof DashboardProduccionRoute
+  DashboardReportesRoute: typeof DashboardReportesRoute
+  DashboardSolicitudesRoute: typeof DashboardSolicitudesRoute
+  DashboardUsuariosRoute: typeof DashboardUsuariosRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
 }
 
 const DashboardRouteChildren: DashboardRouteChildren = {
+  DashboardAlertasRoute: DashboardAlertasRoute,
+  DashboardAuditoriaRoute: DashboardAuditoriaRoute,
+  DashboardBodegasRoute: DashboardBodegasRoute,
+  DashboardConfiguracionRoute: DashboardConfiguracionRoute,
   DashboardInventarioRoute: DashboardInventarioRoute,
+  DashboardProduccionRoute: DashboardProduccionRoute,
+  DashboardReportesRoute: DashboardReportesRoute,
+  DashboardSolicitudesRoute: DashboardSolicitudesRoute,
+  DashboardUsuariosRoute: DashboardUsuariosRoute,
   DashboardIndexRoute: DashboardIndexRoute,
 }
 
