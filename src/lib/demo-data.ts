@@ -70,8 +70,75 @@ export const REQUESTS = [
 ];
 
 export const PRODUCTION_ORDERS = [
-  { id: "OP-2410", product: "Arequipe Tradicional 250g", planned: 1500, done: 1200, status: "En proceso", date: "2026-05-07" },
-  { id: "OP-2409", product: "Cuyabritos 50g", planned: 5000, done: 5000, status: "Completada", date: "2026-05-06" },
-  { id: "OP-2408", product: "Arequipe Café 125g", planned: 800, done: 0, status: "Planificada", date: "2026-05-08" },
-  { id: "OP-2407", product: "Arequipe Macadamia 170g", planned: 600, done: 540, status: "En proceso", date: "2026-05-07" },
+  { id: "OP-2410", product: "Arequipe Tradicional 250g", planned: 1500, done: 1200, status: "En proceso", date: "2026-05-07", responsible: "Luisa Méndez", materials: [{ name: "Leche entera fresca", qty: 450, unit: "L" }, { name: "Azúcar refinada", qty: 120, unit: "Kg" }, { name: "Glucosa", qty: 40, unit: "Kg" }] },
+  { id: "OP-2409", product: "Cuyabritos 50g", planned: 5000, done: 5000, status: "Completada", date: "2026-05-06", responsible: "Luisa Méndez", materials: [{ name: "Leche entera fresca", qty: 800, unit: "L" }, { name: "Azúcar refinada", qty: 200, unit: "Kg" }, { name: "Coco deshidratado", qty: 30, unit: "Kg" }] },
+  { id: "OP-2408", product: "Arequipe Café 125g", planned: 800, done: 0, status: "Planificada", date: "2026-05-08", responsible: "Luisa Méndez", materials: [{ name: "Leche entera fresca", qty: 240, unit: "L" }, { name: "Café disuelto premium", qty: 8, unit: "Kg" }, { name: "Azúcar refinada", qty: 60, unit: "Kg" }] },
+  { id: "OP-2407", product: "Arequipe Macadamia 170g", planned: 600, done: 540, status: "En proceso", date: "2026-05-07", responsible: "Luisa Méndez", materials: [{ name: "Leche entera fresca", qty: 180, unit: "L" }, { name: "Macadamia tostada", qty: 18, unit: "Kg" }, { name: "Glucosa", qty: 25, unit: "Kg" }] },
 ];
+
+export type AuditAction = "login" | "logout" | "create" | "edit" | "delete" | "approve" | "reject" | "transfer" | "adjust" | "export";
+
+export interface AuditLog {
+  id: string;
+  date: string;
+  user: string;
+  role: string;
+  action: AuditAction;
+  module: string;
+  description: string;
+  ip: string;
+}
+
+export const AUDIT_LOGS: AuditLog[] = [
+  { id: "AL-1042", date: "2026-05-07 09:14", user: "Andrés Rojas", role: "Jefe de Bodega", action: "create", module: "Inventario", description: "Registró entrada de 480 L de Leche entera fresca — Lote L-2605-1", ip: "192.168.1.12" },
+  { id: "AL-1041", date: "2026-05-07 08:55", user: "Carolina Mora", role: "Gerente", action: "login", module: "Auth", description: "Inicio de sesión exitoso", ip: "192.168.1.5" },
+  { id: "AL-1040", date: "2026-05-07 08:42", user: "Jorge Pérez", role: "Jefe de Bodega", action: "create", module: "Inventario", description: "Registró salida de 120 Und Arequipe Tradicional 250g", ip: "192.168.1.20" },
+  { id: "AL-1039", date: "2026-05-07 08:30", user: "Andrés Rojas", role: "Jefe de Bodega", action: "approve", module: "Solicitudes", description: "Aprobó solicitud SOL-117 — Azúcar refinada 50 Kg", ip: "192.168.1.12" },
+  { id: "AL-1038", date: "2026-05-06 17:20", user: "Andrés Rojas", role: "Jefe de Bodega", action: "transfer", module: "Inventario", description: "Traslado de 600 Und Envase 250g vidrio — B3 → B12", ip: "192.168.1.12" },
+  { id: "AL-1037", date: "2026-05-06 16:10", user: "Luisa Méndez", role: "Jefe de Producción", action: "create", module: "Producción", description: "Creó orden de producción OP-2410 — Arequipe Tradicional 250g x1500 Und", ip: "192.168.1.8" },
+  { id: "AL-1036", date: "2026-05-06 14:05", user: "Luisa Méndez", role: "Jefe de Producción", action: "create", module: "Solicitudes", description: "Creó solicitud SOL-118 — 800 Und Envase 250g vidrio", ip: "192.168.1.8" },
+  { id: "AL-1035", date: "2026-05-06 11:30", user: "Andrés Rojas", role: "Jefe de Bodega", action: "adjust", module: "Inventario", description: "Ajuste de inventario: Lactasa -2 Kg — Diferencia en conteo físico", ip: "192.168.1.12" },
+  { id: "AL-1034", date: "2026-05-06 10:15", user: "Carolina Mora", role: "Gerente", action: "export", module: "Reportes", description: "Exportó reporte mensual de inventario en Excel", ip: "192.168.1.5" },
+  { id: "AL-1033", date: "2026-05-05 16:48", user: "Jorge Pérez", role: "Jefe de Bodega", action: "create", module: "Inventario", description: "Registró salida de 800 Und Cuyabritos 50g", ip: "192.168.1.20" },
+  { id: "AL-1032", date: "2026-05-05 14:00", user: "Carolina Mora", role: "Gerente", action: "create", module: "Usuarios", description: "Creó usuario María Silva con rol Operario", ip: "192.168.1.5" },
+  { id: "AL-1031", date: "2026-05-05 09:20", user: "Jorge Pérez", role: "Operario", action: "reject", module: "Solicitudes", description: "Rechazó solicitud SOL-114 — Glucosa 80 Kg por stock insuficiente", ip: "192.168.1.20" },
+  { id: "AL-1030", date: "2026-05-04 17:00", user: "Luisa Méndez", role: "Jefe de Producción", action: "edit", module: "Producción", description: "Actualizó avance de OP-2409 — Cuyabritos 50g a 5000/5000 Und", ip: "192.168.1.8" },
+  { id: "AL-1029", date: "2026-05-04 11:45", user: "Carolina Mora", role: "Gerente", action: "edit", module: "Usuarios", description: "Cambió contraseña del usuario bodega@cafequipe.co", ip: "192.168.1.5" },
+  { id: "AL-1028", date: "2026-05-03 15:30", user: "Andrés Rojas", role: "Jefe de Bodega", action: "create", module: "Inventario", description: "Registró entrada de 200 Kg Azúcar refinada — Lote L-2604-9", ip: "192.168.1.12" },
+];
+
+export const MONTHLY_FLOW = [
+  { mes: "Nov", entradas: 12400, salidas: 11200 },
+  { mes: "Dic", entradas: 15800, salidas: 14600 },
+  { mes: "Ene", entradas: 11200, salidas: 10400 },
+  { mes: "Feb", entradas: 13600, salidas: 12800 },
+  { mes: "Mar", entradas: 14200, salidas: 13100 },
+  { mes: "Abr", entradas: 16400, salidas: 15200 },
+  { mes: "May", entradas: 9800, salidas: 8400 },
+];
+
+export const TOP_PRODUCTS = [
+  { name: "Arequipe Tradicional 250g", movements: 142, value: 8520 },
+  { name: "Cuyabritos 50g", movements: 128, value: 6400 },
+  { name: "Leche entera fresca", movements: 98, value: 4900 },
+  { name: "Azúcar refinada", movements: 76, value: 3800 },
+  { name: "Envase 250g vidrio", movements: 64, value: 3200 },
+];
+
+export const WAREHOUSE_LOCATIONS = {
+  B12: [
+    { zone: "Zona A — Arequipes", racks: ["R1-P1", "R1-P2", "R1-P3"], items: 3, capacity: 90 },
+    { zone: "Zona B — Cuyabritos", racks: ["R2-P1", "R2-P2"], items: 2, capacity: 78 },
+    { zone: "Zona C — Insumos", racks: ["R3-P1", "R3-P2"], items: 1, capacity: 45 },
+  ],
+  B4: [
+    { zone: "Zona A — Lácteos", racks: ["R3-P2", "R3-P1"], items: 2, capacity: 72 },
+    { zone: "Zona B — Endulzantes", racks: ["R1-P1", "R1-P2"], items: 2, capacity: 60 },
+    { zone: "Zona C — Saborizantes", racks: ["R1-P3", "R2-P1", "R2-P2"], items: 3, capacity: 55 },
+  ],
+  B3: [
+    { zone: "Zona A — Envases", racks: ["R4-P1", "R4-P2"], items: 2, capacity: 88 },
+    { zone: "Zona B — Empaques", racks: ["R5-P1", "R5-P2"], items: 2, capacity: 52 },
+    { zone: "Zona C — Etiquetas", racks: ["R6-P1"], items: 1, capacity: 30 },
+  ],
+};
